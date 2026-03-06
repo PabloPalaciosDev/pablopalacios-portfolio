@@ -1,0 +1,39 @@
+---
+import { portfolio } from "@/data/portfolio";
+
+const projects = portfolio.projects;
+---
+
+<section
+  id="projects"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-xl text-center text-[var(--sec)] mb-2 shiny-sec">Casos destacados</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Proyectos</h3>
+
+    <div class="grid grid-cols-1 gap-6">
+      {
+        projects.map((project) => (
+          <article class="bg-[#1414149c] border border-[var(--white-icon-tr)] rounded-2xl p-6">
+            <h4 class="text-2xl font-semibold">{project.title}</h4>
+            <p class="text-[var(--white-icon)] mt-3 leading-relaxed">
+              {project.description}
+            </p>
+            <p class="text-[var(--white)] mt-3">
+              <span class="text-[var(--sec)]">Resultado:</span> {project.impact}
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {project.technologies.map((tech) => (
+                <span class="text-xs md:text-sm px-3 py-1 rounded-full border border-[var(--white-icon-tr)] text-[var(--white-icon)]">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+

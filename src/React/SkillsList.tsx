@@ -24,7 +24,7 @@ const CategoryIcons: Record<string, React.ReactNode> = {
   ),
   default: (
     <img
-      src="public/svg/web-development-svgrepo-com.svg"
+      src="/svg/web-development-svgrepo-com.svg"
       alt="webdevelopment"
       className="w-7 h-7 text-[var(--white-icon)]"
     />

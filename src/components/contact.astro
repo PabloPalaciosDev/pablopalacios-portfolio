@@ -35,15 +35,132 @@ const { basics } = portfolio;
           APIs, automatización de procesos y modernización de plataformas
           empresariales.
         </p>
-        <a
-          target="_blank"
-          href="https://wa.me/50761541114?text=Hola%20Pablo,%20quiero%20hablar%20sobre%20un%20proyecto."
-          class="inline-flex mt-5 px-4 py-2 rounded-full border border-[var(--white-icon-tr)] text-[var(--white)] hover:bg-[var(--white-icon-tr)] transition"
+        <button
+          id="contact-email-btn"
+          type="button"
+          class="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full border border-[var(--white-icon-tr)] text-[var(--white)] hover:bg-[var(--sec)] transition cursor-pointer"
         >
-          Escribir por WhatsApp
-        </a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="currentColor">
+            <path d="m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"></path>
+          </svg>
+          Enviar correo
+        </button>
       </article>
     </div>
   </div>
+
+  <!-- Modal selector de cliente de correo -->
+  <div id="email-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+    <div class="bg-[#1a1a2e] border border-[var(--white-icon-tr)] rounded-2xl p-6 w-[90%] max-w-sm space-y-4 text-[var(--white)]">
+      <h4 class="text-lg font-medium">Abrir con...</h4>
+      <div class="flex flex-col gap-3">
+        <a
+          id="email-gmail"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl border border-[var(--white-icon-tr)] hover:bg-[var(--sec)] transition"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.238L12.0718 14.338L4 7.216V19H20V7.238ZM4.511 5L12.0615 11.662L19.501 5H4.511Z"></path></svg>
+          Gmail
+        </a>
+        <a
+          id="email-outlook"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl border border-[var(--white-icon-tr)] hover:bg-[var(--sec)] transition"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.238L12.0718 14.338L4 7.216V19H20V7.238ZM4.511 5L12.0615 11.662L19.501 5H4.511Z"></path></svg>
+          Outlook
+        </a>
+        <a
+          id="email-yahoo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl border border-[var(--white-icon-tr)] hover:bg-[var(--sec)] transition"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.238L12.0718 14.338L4 7.216V19H20V7.238ZM4.511 5L12.0615 11.662L19.501 5H4.511Z"></path></svg>
+          Yahoo Mail
+        </a>
+        <a
+          id="email-default"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl border border-[var(--white-icon-tr)] hover:bg-[var(--sec)] transition cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.238L12.0718 14.338L4 7.216V19H20V7.238ZM4.511 5L12.0615 11.662L19.501 5H4.511Z"></path></svg>
+          Cliente de correo local
+        </a>
+      </div>
+      <button
+        id="email-modal-close"
+        type="button"
+        class="w-full mt-2 px-4 py-2 rounded-full border border-[var(--white-icon-tr)] text-[var(--white-icon)] hover:bg-[var(--sec)] transition cursor-pointer"
+      >
+        Cancelar
+      </button>
+    </div>
+  </div>
 </section>
+
+<script>
+  const EMAIL = "ppalacios500@gmail.com";
+  const SUBJECT = encodeURIComponent("Contacto desde tu portafolio");
+  const BODY = encodeURIComponent("Hola Pablo, quiero hablar sobre un proyecto.");
+
+  const mailtoUrl = `mailto:${EMAIL}?subject=${SUBJECT}&body=${BODY}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${EMAIL}&su=${SUBJECT}&body=${BODY}`;
+  const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL}&subject=${SUBJECT}&body=${BODY}`;
+  const yahooUrl = `https://compose.mail.yahoo.com/?to=${EMAIL}&subject=${SUBJECT}&body=${BODY}`;
+
+  function isMobile(): boolean {
+    return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent)
+      || (navigator.maxTouchPoints > 0 && window.innerWidth < 768);
+  }
+
+  const modal = document.getElementById("email-modal")!;
+
+  // Configurar hrefs del modal
+  document.getElementById("email-gmail")!.setAttribute("href", gmailUrl);
+  document.getElementById("email-outlook")!.setAttribute("href", outlookUrl);
+  document.getElementById("email-yahoo")!.setAttribute("href", yahooUrl);
+  document.getElementById("email-default")!.setAttribute("href", mailtoUrl);
+
+  function openEmailModal() {
+    if (isMobile()) {
+      window.location.href = mailtoUrl;
+      return;
+    }
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeEmailModal() {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  // Botón de contacto
+  document.getElementById("contact-email-btn")!.addEventListener("click", openEmailModal);
+
+  // Botón de home (si existe)
+  document.getElementById("home-email-btn")?.addEventListener("click", openEmailModal);
+
+  // Cerrar modal
+  document.getElementById("email-modal-close")!.addEventListener("click", closeEmailModal);
+
+  // Cerrar al hacer clic en el overlay
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeEmailModal();
+  });
+
+  // Cerrar con Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeEmailModal();
+  });
+
+  // Cerrar modal al seleccionar una opción
+  modal.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setTimeout(closeEmailModal, 200);
+    });
+  });
+</script>
 
